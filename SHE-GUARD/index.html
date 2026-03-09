@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SheGuard — Stay Safe, Stay Seen</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <script type="module" src="main.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ── PROFILE SETUP SCREEN ── -->
+<div id="profileSetupScreen" class="setup-screen hidden">
+  <div class="setup-card">
+
+    <div class="setup-hero">
+      <div class="setup-logo"><i class="fas fa-shield-heart"></i></div>
+      <h2>Welcome to SheGuard</h2>
+      <p>Let's set up your safety profile. This information will be shared with emergency contacts and authorities if SOS is triggered.</p>
+    </div>
+
+    <div class="setup-steps">
+      <!-- Step indicator -->
+      <div class="step-indicator">
+        <div class="step-dot active" id="sdot1" data-n="1"></div>
+        <div class="step-line"></div>
+        <div class="step-dot" id="sdot2" data-n="2"></div>
+        <div class="step-line"></div>
+        <div class="step-dot" id="sdot3" data-n="3"></div>
+      </div>
+
+      <!-- STEP 1: Personal Info -->
+      <div class="setup-step active" id="setupStep1">
+        <div class="step-title"><i class="fas fa-user"></i> Personal Details</div>
+        <div class="form-group">
+          <label>Full Name <span class="req">*</span></label>
+          <input type="text" id="sp_name" placeholder="e.g. Priya Sharma"/>
+        </div>
+        <div class="form-group">
+          <label>Age <span class="req">*</span></label>
+          <input type="number" id="sp_age" placeholder="e.g. 22" min="1" max="120"/>
+        </div>
+        <div class="form-group">
+          <label>Blood Group <span class="req">*</span></label>
+          <select id="sp_blood">
+            <option value="">Select blood group</option>
+            <option>A+</option><option>A−</option>
+            <option>B+</option><option>B−</option>
+            <option>AB+</option><option>AB−</option>
+            <option>O+</option><option>O−</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Phone Number <span class="req">*</span></label>
+          <input type="tel" id="sp_phone" placeholder="+91 XXXXXXXXXX"/>
+        </div>
+        <button class="btn-primary full-width" onclick="goStep(2)">Next <i class="fas fa-arrow-right"></i></button>
+      </div>
+
+      <!-- STEP 2: Address -->
+      <div class="setup-step" id="setupStep2">
+        <div class="step-title"><i class="fas fa-map-pin"></i> Your Address</div>
+        <div class="form-group">
+          <label>Home Address <span class="req">*</span></label>
+          <input type="text" id="sp_address" placeholder="House / Flat No., Street"/>
+        </div>
+        <div class="form-group">
+          <label>City <span class="req">*</span></label>
+          <input type="text" id="sp_city" placeholder="e.g. Hyderabad"/>
+        </div>
+        <div class="form-group">
+         <select>
+	<option value="AP">Andhra Pradesh</option>
+	<option value="AR">Arunachal Pradesh</option>
+	<option value="AS">Assam</option>
+	<option value="BR">Bihar</option>
+	<option value="CT">Chhattisgarh</option>
+	<option value="GA">Gujarat</option>
+	<option value="HR">Haryana</option>
+	<option value="HP">Himachal Pradesh</option>
+	<option value="JK">Jammu and Kashmir</option>
+	<option value="GA">Goa</option>
+	<option value="JH">Jharkhand</option>
+	<option value="KA">Karnataka</option>
+	<option value="KL">Kerala</option>
+	<option value="MP">Madhya Pradesh</option>
+	<option value="MH">Maharashtra</option>
+        <option value="MN">Manipur</option>
+        <option value="ML">Meghalaya</option>
+	<option value="MZ">Mizoram</option>
+	<option value="NL">Nagaland</option>
+	<option value="OR">Odisha</option>
+	<option value="PB">Punjab</option>
+	<option value="RJ">Rajasthan</option>
+	<option value="SK">Sikkim</option>
+	<option value="TN">Tamil Nadu</option>
+	<option value="TG">Telangana</option>
+	<option value="TR">Tripura</option>
+	<option value="UT">Uttarakhand</option>
+	<option value="UP">Uttar Pradesh</option>
+	<option value="WB">West Bengal</option>
+	<option value="AN">Andaman and Nicobar Islands</option>
+	<option value="CH">Chandigarh</option>
+	<option value="DN">Dadra and Nagar Haveli</option>
+	<option value="DD">Daman and Diu</option>
+	<option value="DL">Delhi</option>
+	<option value="LD">Lakshadweep</option>
+	<option value="PY">Puducherry</option>
+</select>
+          <input type="text" id="sp_state" placeholder="e.g. Telangana"/>
+        </div>
+        <div class="form-group">
+          <label>PIN Code</label>
+          <input type="text" id="sp_pin" placeholder="e.g. 500001"/>
+        </div>
+        <div class="setup-nav">
+          <button class="btn-outline" onclick="goStep(1)"><i class="fas fa-arrow-left"></i> Back</button>
+          <button class="btn-primary" onclick="goStep(3)">Next <i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Emergency Contact -->
+      <div class="setup-step" id="setupStep3">
+        <div class="step-title"><i class="fas fa-phone-volume"></i> Emergency Contact</div>
+        <div class="form-group">
+          <label>Emergency Contact Name <span class="req">*</span></label>
+          <input type="text" id="sp_emname" placeholder="e.g. Mom, Dad, Sister"/>
+        </div>
+        <div class="form-group">
+          <label>Emergency Phone Number <span class="req">*</span></label>
+          <input type="tel" id="sp_emphone" placeholder="+91 XXXXXXXXXX"/>
+        </div>
+        <div class="form-group">
+          <label>Relationship</label>
+          <select id="sp_emrel">
+            <option>Family</option><option>Mother</option><option>Father</option>
+            <option>Sibling</option><option>Partner</option><option>Friend</option>
+            <option>Colleague</option><option>Neighbor</option>
+          </select>
+        </div>
+        <div class="setup-nav">
+          <button class="btn-outline" onclick="goStep(2)"><i class="fas fa-arrow-left"></i> Back</button>
+          <button class="btn-primary" onclick="saveProfile()">Save &amp; Continue <i class="fas fa-shield-heart"></i></button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── PERMISSION MODAL ── -->
+<div id="permissionModal" class="modal-overlay hidden">
+  <div class="modal-card">
+    <div class="modal-icon pulse-pink"><i class="fas fa-shield-heart"></i></div>
+    <h2>SheGuard needs access</h2>
+    <p>All 3 permissions are required. They run <strong>always in background</strong> to protect you 24/7.</p>
+    <div class="perm-list">
+      <div class="perm-item" id="perm-mic">
+        <i class="fas fa-microphone"></i>
+        <div><strong>Microphone</strong><span>Always-on voice keyword monitoring &amp; SOS audio</span></div>
+        <button class="grant-btn" id="grantMicBtn" onclick="requestMic()">Grant</button>
+      </div>
+      <div class="perm-item" id="perm-loc">
+        <i class="fas fa-location-dot"></i>
+        <div><strong>Location</strong><span>Share live GPS with contacts &amp; police on SOS</span></div>
+        <button class="grant-btn" id="grantLocBtn" onclick="requestLocation()">Grant</button>
+      </div>
+      <div class="perm-item" id="perm-motion">
+        <i class="fas fa-mobile-screen-button"></i>
+        <div><strong>Motion Sensor</strong><span>Always-on shake detection to trigger SOS</span></div>
+        <button class="grant-btn" id="grantMotionBtn" onclick="requestMotionPerm()">Grant</button>
+      </div>
+    </div>
+    <button class="btn-primary full-width" id="continueBtn" onclick="closePermModal()" disabled>Start Monitoring →</button>
+    <p class="perm-note">Grant all 3 permissions above to continue.</p>
+  </div>
+</div>
+
+<!-- ── NIGHT MODE BANNER ── -->
+<div class="night-banner hidden" id="nightBanner">
+  <i class="fas fa-moon"></i>
+  <span>Night Mode active — Enhanced sensitivity ON (6 PM – 6 AM)</span>
+</div>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="logo">
+    <span class="logo-icon"><i class="fas fa-shield-heart"></i></span>
+    <span>She<strong>Guard</strong></span>
+  </div>
+  <div class="header-right">
+    <div class="status-pill" id="statusPill">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Safe</span>
+    </div>
+    <button class="icon-btn" onclick="openSettings()"><i class="fas fa-sliders"></i></button>
+  </div>
+</header>
+
+<!-- ── MAIN ── -->
+<main>
+
+  <!-- SOS SECTION -->
+  <section class="sos-section">
+
+    <!-- Always-on monitor status chips -->
+    <div class="monitor-strips">
+      <div class="monitor-chip" id="voiceChip">
+        <i class="fas fa-microphone-lines"></i>
+        <span id="voiceChipText">Voice: Starting…</span>
+        <span class="chip-dot"></span>
+      </div>
+      <div class="monitor-chip" id="motionChip">
+        <i class="fas fa-mobile-screen-button"></i>
+        <span>Motion: Active</span>
+        <span class="chip-dot"></span>
+      </div>
+    </div>
+
+    <!-- SOS Ring + Button -->
+    <div class="sos-ring" id="sosRing">
+      <div class="sos-ring-inner"></div>
+      <button class="sos-btn" id="sosBtn"
+        onmousedown="startSOSTap()"
+        onmouseup="endSOSTap()"
+        ontouchstart="startSOSTap(event)"
+        ontouchend="endSOSTap()">
+        <span class="sos-label">SOS</span>
+        <span class="sos-sub">Hold 3 sec to activate</span>
+      </button>
+    </div>
+
+    <p class="sos-hint" id="sosHint">Press &amp; hold 3 seconds to send SOS alert</p>
+
+    <div class="sos-countdown hidden" id="sosCountdown">
+      <div class="countdown-track"><div class="countdown-bar" id="countdownBar"></div></div>
+      <span id="countdownNum">3</span>
+    </div>
+
+    <!-- Night status strip -->
+    <div class="night-status hidden" id="nightStatusStrip">
+      <i class="fas fa-moon"></i>
+      <span>Night Mode — High sensitivity monitoring active</span>
+    </div>
+
+  </section>
+
+  <!-- TABS -->
+  <nav class="tabs">
+    <button class="tab active" onclick="switchTab('contacts',this)"><i class="fas fa-users"></i> Contacts</button>
+    <button class="tab" onclick="switchTab('voice',this)"><i class="fas fa-waveform-lines"></i> Voice</button>
+    <button class="tab" onclick="switchTab('location',this)"><i class="fas fa-location-dot"></i> Location</button>
+    <button class="tab" onclick="switchTab('profile',this)"><i class="fas fa-user-circle"></i> Profile</button>
+  </nav>
+
+  <!-- TAB: CONTACTS -->
+  <section class="tab-panel active" id="tab-contacts">
+    <div class="panel-header">
+      <h3>Emergency Contacts</h3>
+      <button class="btn-accent" onclick="openAddContact()"><i class="fas fa-plus"></i> Add</button>
+    </div>
+    <div class="contacts-list" id="contactsList"></div>
+    <div class="empty-state hidden" id="contactsEmpty">
+      <i class="fas fa-user-plus"></i>
+      <p>No contacts saved yet.<br/>Add someone you trust.</p>
+    </div>
+  </section>
+
+  <!-- TAB: VOICE -->
+  <section class="tab-panel" id="tab-voice">
+    <div class="voice-header">
+      <div class="voice-icon-wrap" id="voiceIconWrap">
+        <i class="fas fa-microphone"></i>
+        <div class="voice-ripple" id="voiceRipple"></div>
+      </div>
+      <div>
+        <h3>Voice Trigger</h3>
+        <p id="voiceStatusMsg">Always listening for your keyword</p>
+      </div>
+    </div>
+
+    <div class="active-badge">
+      <i class="fas fa-circle-dot"></i> Always-on monitoring is active
+    </div>
+
+    <div class="form-group">
+      <label>Trigger keyword / phrase</label>
+      <div class="keyword-input-wrap">
+        <input type="text" id="keywordInput" placeholder='e.g. "help me"'/>
+        <button class="save-kw-btn" onclick="saveKeyword()"><i class="fas fa-check"></i></button>
+      </div>
+      <span class="hint-text">Say this phrase aloud to instantly trigger SOS</span>
+    </div>
+
+    <div class="voice-log">
+      <span class="log-label"><i class="fas fa-history"></i> Recent detections</span>
+      <ul id="voiceLogList"><li class="log-empty">No activity yet</li></ul>
+    </div>
+  </section>
+
+  <!-- TAB: LOCATION -->
+  <section class="tab-panel" id="tab-location">
+    <div class="panel-header">
+      <h3>Live Location</h3>
+      <div class="location-badge" id="locationBadge"><i class="fas fa-circle-dot"></i> Off</div>
+    </div>
+    <div class="map-placeholder">
+      <div class="map-overlay" id="mapOverlay">
+        <i class="fas fa-map-location-dot"></i>
+        <p>Location not active</p>
+        <button class="btn-primary" onclick="startLocation()">Enable Location</button>
+      </div>
+      <div class="map-grid"></div>
+      <div class="map-pin hidden" id="mapPin"><i class="fas fa-location-dot"></i></div>
+    </div>
+    <div class="location-info hidden" id="locationInfo">
+      <div class="loc-row"><i class="fas fa-crosshairs"></i><span id="locCoords">—</span></div>
+      <div class="loc-row"><i class="fas fa-clock"></i><span id="locTime">—</span></div>
+    </div>
+    <div class="toggle-row mt-sm">
+      <div><strong>Share on SOS</strong><span>Auto-share location when SOS triggers</span></div>
+      <label class="toggle"><input type="checkbox" id="shareLocToggle" checked/><span class="slider"></span></label>
+    </div>
+  </section>
+
+  <!-- TAB: PROFILE -->
+  <section class="tab-panel" id="tab-profile">
+    <div class="panel-header">
+      <h3>My Profile</h3>
+      <button class="btn-accent" onclick="openEditProfile()"><i class="fas fa-pen"></i> Edit</button>
+    </div>
+    <div id="profileView"></div>
+  </section>
+
+</main>
+
+<!-- ── SOS ACTIVE OVERLAY ── -->
+<div class="sos-active-overlay hidden" id="sosOverlay">
+  <div class="sos-active-card">
+    <div class="sos-active-icon flashing"><i class="fas fa-siren-on"></i></div>
+    <h1>SOS ACTIVATED</h1>
+    <p id="sosAlertMsg">Notifying your emergency contacts…</p>
+    <div class="sos-active-list" id="sosAlertList"></div>
+
+    <!-- Police notification -->
+    <div class="police-notif hidden" id="policeNotif">
+      <div class="police-notif-header">
+        <div class="police-badge">🚔</div>
+        <div>
+          <div class="police-notif-title">Complaint Sent to Nearest Police Station</div>
+          <div class="police-notif-sub">Authorities notified with your live location</div>
+        </div>
+      </div>
+      <div class="police-notif-divider"></div>
+      <div class="police-calm-msg">
+        <i class="fas fa-heart"></i>
+        <span>Please try to stay calm — we are there for you 💙</span>
+      </div>
+    </div>
+
+    <div class="sos-active-info">
+      <div><i class="fas fa-location-dot"></i><span id="sosLocText">Getting location…</span></div>
+      <div><i class="fas fa-microphone"></i><span id="sosRecText">Recording audio…</span></div>
+      <div id="sosMotionInfo" class="hidden"><i class="fas fa-mobile-screen-button"></i><span>Shake detected</span></div>
+    </div>
+
+    <button class="btn-cancel-sos" onclick="cancelSOS()">I'm Safe — Cancel SOS</button>
+  </div>
+</div>
+
+<!-- ── EDIT PROFILE MODAL ── -->
+<div class="modal-overlay hidden" id="editProfileModal">
+  <div class="modal-card">
+    <h2><i class="fas fa-user-pen"></i> Edit Profile</h2>
+    <div class="form-group"><label>Full Name</label><input type="text" id="ep_name"/></div>
+    <div class="form-group"><label>Age</label><input type="number" id="ep_age" min="1" max="120"/></div>
+    <div class="form-group">
+      <label>Blood Group</label>
+      <select id="ep_blood">
+        <option value="">Select</option>
+        <option>A+</option><option>A−</option><option>B+</option><option>B−</option>
+        <option>AB+</option><option>AB−</option><option>O+</option><option>O−</option>
+      </select>
+    </div>
+    <div class="form-group"><label>Your Phone Number</label><input type="tel" id="ep_phone"/></div>
+    <div class="form-group"><label>Home Address</label><input type="text" id="ep_address"/></div>
+    <div class="form-group"><label>City</label><input type="text" id="ep_city"/></div>
+    <div class="form-group"><label>State</label><input type="text" id="ep_state"/></div>
+    <div class="form-group"><label>PIN Code</label><input type="text" id="ep_pin"/></div>
+    <div class="form-group"><label>Emergency Contact Name</label><input type="text" id="ep_emname"/></div>
+    <div class="form-group"><label>Emergency Phone</label><input type="tel" id="ep_emphone"/></div>
+    <div class="form-group">
+      <label>Relationship</label>
+      <select id="ep_emrel">
+        <option>Family</option><option>Mother</option><option>Father</option>
+        <option>Sibling</option><option>Partner</option><option>Friend</option>
+        <option>Colleague</option><option>Neighbor</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closeEditProfile()">Cancel</button>
+      <button class="btn-primary" onclick="updateProfile()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── TOAST ── -->
+<div class="toast hidden" id="toast"></div>
+
+<!-- ── ADD CONTACT MODAL ── -->
+<div class="modal-overlay hidden" id="addContactModal">
+  <div class="modal-card">
+    <h2>Add Emergency Contact</h2>
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="newContactName" placeholder="e.g. Mom, Best Friend"/>
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" id="newContactPhone" placeholder="+91 XXXXXXXXXX"/>
+    </div>
+    <div class="form-group">
+      <label>Relationship</label>
+      <select id="newContactRel">
+        <option>Family</option><option>Friend</option><option>Partner</option>
+        <option>Colleague</option><option>Neighbor</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-outline" onclick="closeAddContact()">Cancel</button>
+      <button class="btn-primary" onclick="saveContact()">Save Contact</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── SETTINGS MODAL ── -->
+<div class="modal-overlay hidden" id="settingsModal">
+  <div class="modal-card">
+    <h2><i class="fas fa-sliders"></i> Settings</h2>
+    <div class="form-group mt-sm">
+      <label>SOS Hold Duration</label>
+      <select id="holdDuration">
+        <option value="2">2 seconds</option>
+        <option value="3" selected>3 seconds</option>
+        <option value="5">5 seconds</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Voice Trigger Keyword</label>
+      <div class="keyword-input-wrap">
+        <input type="text" id="settingsKeywordInput" placeholder='e.g. "help me"'/>
+        <button class="save-kw-btn" onclick="saveKeywordFromSettings()"><i class="fas fa-check"></i></button>
+      </div>
+    </div>
+    <div class="perm-status-section">
+      <h3 style="margin-bottom:8px">Permission Status</h3>
+      <div class="perm-status-list" id="permStatusList"></div>
+      <button class="btn-outline full-width mt-sm" onclick="openPermModal()">
+        <i class="fas fa-key"></i> Manage Permissions
+      </button>
+    </div>
+    <button class="btn-primary full-width mt-sm" onclick="closeSettings()">Done</button>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let contacts     = JSON.parse(localStorage.getItem('sg_contacts') || '[]');
+let keyword      = localStorage.getItem('sg_keyword') || 'help me';
+let perms        = JSON.parse(localStorage.getItem('sg_perms') || '{"mic":false,"loc":false,"motion":false}');
+let userProfile  = JSON.parse(localStorage.getItem('sg_profile') || 'null');
+let isSOSActive  = false;
+let recognizer   = null;
+let voiceRunning = false;
+let watchId      = null;
+let nightMode    = false;
+let nightInterval= null;
+let sosHoldTimeout = null;
+let currentSetupStep = 1;
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('keywordInput').value = keyword;
+  document.getElementById('settingsKeywordInput').value = keyword;
+
+  // Step 1: If no profile → show profile setup first
+  if (!userProfile) {
+    document.getElementById('profileSetupScreen').classList.remove('hidden');
+    return; // don't proceed until profile is saved
+  }
+
+  // Profile exists — seed contacts from emergency contact if none saved
+  if (contacts.length === 0 && userProfile.emname) {
+    contacts = [{ id: Date.now(), name: userProfile.emname, phone: userProfile.emphone, rel: userProfile.emrel }];
+    saveContacts();
+  }
+
+  renderContacts();
+  renderProfileView();
+  updatePermStatusList();
+
+  // Step 2: If permissions missing → show permission modal
+  if (!perms.mic || !perms.loc || !perms.motion) {
+    setTimeout(() => {
+      document.getElementById('permissionModal').classList.remove('hidden');
+      syncPermUI();
+    }, 400);
+  } else {
+    startAllMonitoring();
+  }
+
+  checkNightMode();
+  setInterval(checkNightMode, 60000);
+});
+
+// ═══════════════════════════════════════════
+// PROFILE SETUP — multi-step
+// ═══════════════════════════════════════════
+function goStep(step) {
+  // Validate current step before moving forward
+  if (step > currentSetupStep) {
+    if (!validateSetupStep(currentSetupStep)) return;
+  }
+  document.getElementById('setupStep' + currentSetupStep).classList.remove('active');
+  document.getElementById('sdot' + currentSetupStep).classList.remove('active');
+  currentSetupStep = step;
+  document.getElementById('setupStep' + step).classList.add('active');
+  document.getElementById('sdot' + step).classList.add('active');
+  // Mark previous dots as done
+  for (let i = 1; i < step; i++) document.getElementById('sdot' + i).classList.add('done');
+}
+
+function validateSetupStep(step) {
+  if (step === 1) {
+    const name  = document.getElementById('sp_name').value.trim();
+    const age   = document.getElementById('sp_age').value.trim();
+    const blood = document.getElementById('sp_blood').value;
+    const phone = document.getElementById('sp_phone').value.trim();
+    if (!name || !age || !blood || !phone) { showToast('Please fill all required fields', 'error'); return false; }
+  }
+  if (step === 2) {
+    const address = document.getElementById('sp_address').value.trim();
+    const city    = document.getElementById('sp_city').value.trim();
+    if (!address || !city) { showToast('Please enter your address and city', 'error'); return false; }
+  }
+  return true;
+}
+
+function saveProfile() {
+  // Validate step 3
+  const emname  = document.getElementById('sp_emname').value.trim();
+  const emphone = document.getElementById('sp_emphone').value.trim();
+  if (!emname || !emphone) { showToast('Emergency contact details are required', 'error'); return; }
+
+  userProfile = {
+    name:    document.getElementById('sp_name').value.trim(),
+    age:     document.getElementById('sp_age').value.trim(),
+    blood:   document.getElementById('sp_blood').value,
+    phone:   document.getElementById('sp_phone').value.trim(),
+    address: document.getElementById('sp_address').value.trim(),
+    city:    document.getElementById('sp_city').value.trim(),
+    state:   document.getElementById('sp_state').value.trim(),
+    pin:     document.getElementById('sp_pin').value.trim(),
+    emname,
+    emphone,
+    emrel:   document.getElementById('sp_emrel').value,
+  };
+  localStorage.setItem('sg_profile', JSON.stringify(userProfile));
+
+  // Auto-add emergency contact to contacts list
+  contacts = [{ id: Date.now(), name: emname, phone: emphone, rel: userProfile.emrel }];
+  saveContacts();
+
+  // Hide setup, show app
+  document.getElementById('profileSetupScreen').classList.add('hidden');
+  renderContacts();
+  renderProfileView();
+  updatePermStatusList();
+
+  showToast(`Welcome, ${userProfile.name}! 💗`);
+
+  // Now show permission modal
+  setTimeout(() => {
+    if (!perms.mic || !perms.loc || !perms.motion) {
+      document.getElementById('permissionModal').classList.remove('hidden');
+      syncPermUI();
+    } else {
+      startAllMonitoring();
+      checkNightMode();
+      setInterval(checkNightMode, 60000);
+    }
+  }, 600);
+}
+
+// ── RENDER PROFILE VIEW ──
+function renderProfileView() {
+  const el = document.getElementById('profileView');
+  if (!el) return;
+  if (!userProfile) { el.innerHTML = '<p style="color:var(--text-muted);text-align:center;padding:20px">No profile set up yet.</p>'; return; }
+  const p = userProfile;
+  el.innerHTML = `
+    <div class="profile-hero">
+      <div class="profile-avatar">${p.name ? p.name[0].toUpperCase() : '?'}</div>
+      <div class="profile-hero-info">
+        <h3>${p.name}</h3>
+        <span class="profile-phone"><i class="fas fa-phone"></i> ${p.phone}</span>
+      </div>
+    </div>
+
+    <div class="profile-section">
+      <div class="profile-section-title"><i class="fas fa-user"></i> Personal</div>
+      <div class="profile-grid">
+        <div class="profile-field"><span class="pf-label">Age</span><span class="pf-val">${p.age} yrs</span></div>
+        <div class="profile-field blood-field">
+          <span class="pf-label">Blood Group</span>
+          <span class="pf-val blood-badge">${p.blood}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-section">
+      <div class="profile-section-title"><i class="fas fa-map-pin"></i> Address</div>
+      <div class="profile-field full">
+        <span class="pf-label">Home</span>
+        <span class="pf-val">${[p.address, p.city, p.state, p.pin].filter(Boolean).join(', ')}</span>
+      </div>
+    </div>
+
+    <div class="profile-section emergency-section">
+      <div class="profile-section-title"><i class="fas fa-phone-volume"></i> Emergency Contact</div>
+      <div class="em-contact-card">
+        <div class="em-avatar">${p.emname[0].toUpperCase()}</div>
+        <div class="em-info">
+          <strong>${p.emname}</strong>
+          <span>${p.emphone}</span>
+          <span class="contact-rel">${p.emrel}</span>
+        </div>
+        <div class="em-sos-badge"><i class="fas fa-siren-on"></i> SOS</div>
+      </div>
+    </div>
+  `;
+}
+
+// ── EDIT PROFILE ──
+function openEditProfile() {
+  if (!userProfile) return;
+  const p = userProfile;
+  document.getElementById('ep_name').value    = p.name    || '';
+  document.getElementById('ep_age').value     = p.age     || '';
+  document.getElementById('ep_blood').value   = p.blood   || '';
+  document.getElementById('ep_phone').value   = p.phone   || '';
+  document.getElementById('ep_address').value = p.address || '';
+  document.getElementById('ep_city').value    = p.city    || '';
+  document.getElementById('ep_state').value   = p.state   || '';
+  document.getElementById('ep_pin').value     = p.pin     || '';
+  document.getElementById('ep_emname').value  = p.emname  || '';
+  document.getElementById('ep_emphone').value = p.emphone || '';
+  document.getElementById('ep_emrel').value   = p.emrel   || 'Family';
+  document.getElementById('editProfileModal').classList.remove('hidden');
+}
+
+function closeEditProfile() { document.getElementById('editProfileModal').classList.add('hidden'); }
+
+function updateProfile() {
+  const name = document.getElementById('ep_name').value.trim();
+  if (!name) { showToast('Name is required', 'error'); return; }
+  userProfile = {
+    name,
+    age:     document.getElementById('ep_age').value.trim(),
+    blood:   document.getElementById('ep_blood').value,
+    phone:   document.getElementById('ep_phone').value.trim(),
+    address: document.getElementById('ep_address').value.trim(),
+    city:    document.getElementById('ep_city').value.trim(),
+    state:   document.getElementById('ep_state').value.trim(),
+    pin:     document.getElementById('ep_pin').value.trim(),
+    emname:  document.getElementById('ep_emname').value.trim(),
+    emphone: document.getElementById('ep_emphone').value.trim(),
+    emrel:   document.getElementById('ep_emrel').value,
+  };
+  localStorage.setItem('sg_profile', JSON.stringify(userProfile));
+  renderProfileView();
+  closeEditProfile();
+  showToast('Profile updated ✓');
+}
+
+// ═══════════════════════════════════════════
+// NIGHT MODE — auto ON 6 PM to 6 AM
+// ═══════════════════════════════════════════
+function checkNightMode() {
+  const h = new Date().getHours();
+  const shouldBeNight = (h >= 18 || h < 6);
+  if (shouldBeNight !== nightMode) applyNightMode(shouldBeNight);
+}
+
+function applyNightMode(on) {
+  nightMode = on;
+  const html   = document.documentElement;
+  const banner = document.getElementById('nightBanner');
+  const strip  = document.getElementById('nightStatusStrip');
+
+  if (on) {
+    html.setAttribute('data-night', 'true');
+    banner.classList.remove('hidden');
+    strip.classList.remove('hidden');
+    if (nightInterval) clearInterval(nightInterval);
+    nightInterval = setInterval(nightTick, 10000);
+    showToast('🌙 Night Mode ON — Enhanced monitoring active', 'info');
+  } else {
+    html.removeAttribute('data-night');
+    banner.classList.add('hidden');
+    strip.classList.add('hidden');
+    if (nightInterval) { clearInterval(nightInterval); nightInterval = null; }
+  }
+  updateStatusIndicator();
+  // Restart voice recognition with updated sensitivity settings
+  if (voiceRunning) { stopVoiceRecognition(); startVoiceRecognition(); }
+}
+
+function nightTick() {
+  if (watchId) {
+    document.getElementById('locTime').textContent = '🌙 ' + new Date().toLocaleTimeString();
+  }
+}
+
+// ═══════════════════════════════════════════
+// START ALL MONITORING
+// ═══════════════════════════════════════════
+function startAllMonitoring() {
+  startVoiceRecognition();
+  startMotionMonitoring();
+}
+
+// ═══════════════════════════════════════════
+// VOICE RECOGNITION — always on, auto-restarts
+// ═══════════════════════════════════════════
+function startVoiceRecognition() {
+  if (!perms.mic) return;
+  if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
+    updateVoiceChip(false, 'Not supported');
+    return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognizer = new SR();
+  recognizer.continuous     = true;
+  recognizer.interimResults = true;
+  recognizer.lang           = 'en-IN';
+  recognizer.maxAlternatives = nightMode ? 3 : 1; // more alternatives at night
+
+  recognizer.onresult = (e) => {
+    const transcript = Array.from(e.results)
+      .map(r => r[0].transcript).join('').toLowerCase().trim();
+    if (transcript) logVoice(transcript);
+    if (transcript.includes(keyword.toLowerCase())) {
+      activateSOS('voice');
+    }
+  };
+
+  recognizer.onerror = (e) => {
+    voiceRunning = false;
+    updateVoiceChip(false, 'Reconnecting…');
+    if (e.error !== 'no-speech' && !isSOSActive) {
+      setTimeout(() => startVoiceRecognition(), 1500);
+    }
+  };
+
+  recognizer.onend = () => {
+    voiceRunning = false;
+    if (!isSOSActive) {
+      setTimeout(() => startVoiceRecognition(), 500);
+    }
+  };
+
+  recognizer.start();
+  voiceRunning = true;
+  updateVoiceChip(true);
+  document.getElementById('voiceStatusMsg').textContent = `Listening for "${keyword}"…`;
+  document.getElementById('voiceIconWrap').classList.add('listening');
+  document.getElementById('voiceRipple').classList.add('active');
+}
+
+function stopVoiceRecognition() {
+  if (recognizer) { try { recognizer.stop(); } catch(e) {} recognizer = null; }
+  voiceRunning = false;
+  document.getElementById('voiceIconWrap').classList.remove('listening');
+  document.getElementById('voiceRipple').classList.remove('active');
+}
+
+function updateVoiceChip(active, customText) {
+  const chip = document.getElementById('voiceChip');
+  const text = document.getElementById('voiceChipText');
+  chip.classList.toggle('chip-active', active);
+  text.textContent = customText || (active ? `"${keyword}" — Listening` : 'Voice: Reconnecting…');
+}
+
+function logVoice(text) {
+  const ul = document.getElementById('voiceLogList');
+  ul.querySelector('.log-empty')?.remove();
+  const li = document.createElement('li');
+  li.textContent = `${new Date().toLocaleTimeString()} — "${text.slice(0, 50)}"`;
+  ul.insertBefore(li, ul.firstChild);
+  if (ul.children.length > 6) ul.removeChild(ul.lastChild);
+}
+
+// ═══════════════════════════════════════════
+// MOTION MONITORING — always on
+// ═══════════════════════════════════════════
+let lastShake = 0;
+
+function startMotionMonitoring() {
+  if (!perms.motion) return;
+  window.addEventListener('devicemotion', handleMotion, true);
+  document.getElementById('motionChip').classList.add('chip-active');
+}
+
+function handleMotion(e) {
+  const acc = e.accelerationIncludingGravity;
+  if (!acc) return;
+  const force = Math.abs(acc.x || 0) + Math.abs(acc.y || 0) + Math.abs(acc.z || 0);
+  const threshold = nightMode ? 20 : 32;
+  if (force > threshold && Date.now() - lastShake > 3000) {
+    lastShake = Date.now();
+    activateSOS('motion');
+  }
+}
+
+// ═══════════════════════════════════════════
+// PERMISSIONS
+// ═══════════════════════════════════════════
+function syncPermUI() {
+  ['mic','loc','motion'].forEach(key => {
+    if (!perms[key]) return;
+    const cap = key.charAt(0).toUpperCase() + key.slice(1);
+    document.getElementById('perm-' + key)?.classList.add('granted');
+    const btn = document.getElementById('grant' + cap + 'Btn');
+    if (btn) btn.innerHTML = '<i class="fas fa-check"></i>';
+  });
+  checkAllGranted();
+}
+
+function checkAllGranted() {
+  const btn = document.getElementById('continueBtn');
+  const note = document.querySelector('.perm-note');
+  if (perms.mic && perms.loc && perms.motion) {
+    btn.disabled = false;
+    if (note) note.textContent = 'All permissions granted. You\'re protected!';
+  }
+}
+
+function savePerms() {
+  localStorage.setItem('sg_perms', JSON.stringify(perms));
+  updatePermStatusList();
+  checkAllGranted();
+}
+
+async function requestMic() {
+  try {
+    await navigator.mediaDevices.getUserMedia({ audio: true });
+    console.log("Microphone granted");
+    alert("Microphone permission granted");
+  } catch (error) {
+    console.log("Microphone denied");
+    alert("Please allow microphone access");
+  }
+}
+
+function requestLocation() {
+  if (!navigator.geolocation) {
+    alert("Geolocation not supported");
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    function (position) {
+      console.log("Location allowed");
+      alert("Location permission granted");
+    },
+    function (error) {
+      console.log(error);
+
+      if (error.code === 1) {
+        alert("Location permission denied. Please allow it in browser settings.");
+      }
+    },
+    {
+      enableHighAccuracy: true
+    }
+  );
+}
+
+async function requestMotionPerm() {
+  if (typeof DeviceMotionEvent !== 'undefined' && typeof DeviceMotionEvent.requestPermission === 'function') {
+    try {
+      const res = await DeviceMotionEvent.requestPermission();
+      if (res === 'granted') { perms.motion = true; savePerms(); grantMotionUI(); }
+      else showToast('Motion permission denied', 'error');
+    } catch(e) { showToast('Could not request motion permission', 'error'); }
+  } else {
+    perms.motion = true; savePerms(); grantMotionUI();
+  }
+}
+
+function grantMotionUI() {
+  document.getElementById('perm-motion').classList.add('granted');
+  document.getElementById('grantMotionBtn').innerHTML = '<i class="fas fa-check"></i>';
+  showToast('Motion sensor ready ✓');
+}
+
+function openPermModal() {
+  closeSettings();
+  document.getElementById('permissionModal').classList.remove('hidden');
+  syncPermUI();
+}
+
+function closePermModal() {
+  if (!perms.mic || !perms.loc || !perms.motion) {
+    showToast('Please grant all 3 permissions to continue', 'error');
+    return;
+  }
+  document.getElementById('permissionModal').classList.add('hidden');
+  startAllMonitoring();
+  checkNightMode();
+}
+
+function updatePermStatusList() {
+  const el = document.getElementById('permStatusList');
+  if (!el) return;
+  const items = [
+    { label:'Microphone',    granted:perms.mic,    icon:'fa-microphone' },
+    { label:'Location',      granted:perms.loc,    icon:'fa-location-dot' },
+    { label:'Motion Sensor', granted:perms.motion, icon:'fa-mobile-screen-button' },
+  ];
+  el.innerHTML = items.map(i => `
+    <div class="perm-status-item">
+      <i class="fas ${i.icon}"></i>
+      <span>${i.label}</span>
+      <span class="perm-badge ${i.granted ? 'ok' : 'no'}">${i.granted ? 'Active' : 'Not granted'}</span>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════
+// STATUS INDICATOR
+// ═══════════════════════════════════════════
+function updateStatusIndicator() {
+  if (isSOSActive) return;
+  const pill = document.getElementById('statusPill');
+  const dot  = document.getElementById('statusDot');
+  const txt  = document.getElementById('statusText');
+  if (nightMode) {
+    pill.className  = 'status-pill night-status-pill';
+    dot.className   = 'status-dot night';
+    txt.textContent = 'Night Watch';
+  } else {
+    pill.className  = 'status-pill';
+    dot.className   = 'status-dot';
+    txt.textContent = 'Safe';
+  }
+}
+
+// ═══════════════════════════════════════════
+// TABS
+// ═══════════════════════════════════════════
+function switchTab(name, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+
+// ═══════════════════════════════════════════
+// SOS BUTTON HOLD
+// ═══════════════════════════════════════════
+function startSOSTap(e) {
+  if (e) e.preventDefault();
+  if (isSOSActive) return;
+  const dur = parseInt(document.getElementById('holdDuration')?.value || 3) * 1000;
+  document.getElementById('sosBtn').classList.add('pressing');
+  document.getElementById('sosCountdown').classList.remove('hidden');
+  document.getElementById('sosHint').classList.add('hidden');
+  document.getElementById('countdownNum').textContent = Math.ceil(dur / 1000);
+  document.getElementById('countdownBar').style.transition = 'none';
+  document.getElementById('countdownBar').style.width = '100%';
+  setTimeout(() => {
+    document.getElementById('countdownBar').style.transition = `width ${dur}ms linear`;
+    document.getElementById('countdownBar').style.width = '0%';
+  }, 20);
+  sosHoldTimeout = setTimeout(() => activateSOS('hold'), dur);
+}
+
+function endSOSTap() {
+  document.getElementById('sosBtn').classList.remove('pressing');
+  if (sosHoldTimeout) { clearTimeout(sosHoldTimeout); sosHoldTimeout = null; }
+  document.getElementById('sosCountdown').classList.add('hidden');
+  document.getElementById('sosHint').classList.remove('hidden');
+  document.getElementById('countdownBar').style.transition = 'none';
+  document.getElementById('countdownBar').style.width = '100%';
+}
+
+// ═══════════════════════════════════════════
+// ACTIVATE / CANCEL SOS
+// ═══════════════════════════════════════════
+function activateSOS(method) {
+  if (isSOSActive) return;
+  isSOSActive = true;
+  stopVoiceRecognition();
+
+  document.getElementById('sosBtn').classList.add('active-sos');
+  document.getElementById('sosRing').classList.add('alarm');
+  document.getElementById('statusPill').className = 'status-pill danger';
+  document.getElementById('statusDot').className  = 'status-dot red';
+  document.getElementById('statusText').textContent = 'ALERT';
+  document.getElementById('sosOverlay').classList.remove('hidden');
+  document.getElementById('policeNotif').classList.add('hidden');
+
+  const methodLabel = {
+    voice:  '🎙 Voice trigger detected!',
+    motion: '📳 Shake / impact detected!',
+    hold:   '🔴 SOS hold activated!'
+  }[method] || 'SOS activated.';
+  document.getElementById('sosAlertMsg').textContent = methodLabel;
+
+  document.getElementById('sosAlertList').innerHTML = contacts.map(c => `
+    <div class="alert-contact">
+      <i class="fas fa-user-circle"></i>
+      <span>${c.name}</span>
+      <span class="sending-badge"><i class="fas fa-paper-plane"></i> Sending…</span>
+    </div>`).join('');
+
+  setTimeout(() => {
+    document.querySelectorAll('.sending-badge').forEach(b => {
+      b.innerHTML = '<i class="fas fa-check"></i> Notified';
+      b.classList.add('done');
+    });
+    document.getElementById('sosAlertMsg').textContent = 'All contacts have been notified.';
+    // Show police card
+    const card = document.getElementById('policeNotif');
+    card.classList.remove('hidden');
+    card.style.animation = 'none';
+    card.offsetHeight;
+    card.style.animation = 'policeSlideIn 0.6s cubic-bezier(0.22,1,0.36,1) forwards';
+  }, 2500);
+
+  // Location
+  if (perms.loc && navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      pos => { document.getElementById('sosLocText').textContent = `${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`; },
+      ()  => { document.getElementById('sosLocText').textContent = 'Location unavailable'; }
+    );
+  } else {
+    document.getElementById('sosLocText').textContent = 'Location permission not granted';
+  }
+
+  // Audio recording
+  if (perms.mic) {
+    document.getElementById('sosRecText').textContent = '● Recording in progress…';
+    navigator.mediaDevices?.getUserMedia({ audio: true })
+      .then(stream => setTimeout(() => stream.getTracks().forEach(t => t.stop()), 60000))
+      .catch(() => {});
+  }
+
+  if (method === 'motion') document.getElementById('sosMotionInfo').classList.remove('hidden');
+  if (navigator.vibrate) navigator.vibrate([400, 200, 400, 200, 800]);
+}
+
+function cancelSOS() {
+  isSOSActive = false;
+  document.getElementById('sosBtn').classList.remove('active-sos');
+  document.getElementById('sosRing').classList.remove('alarm');
+  document.getElementById('sosOverlay').classList.add('hidden');
+  document.getElementById('policeNotif').classList.add('hidden');
+  document.getElementById('sosMotionInfo').classList.add('hidden');
+  updateStatusIndicator();
+  showToast('SOS cancelled. Stay safe 💗');
+  startVoiceRecognition(); // resume monitoring
+}
+
+// ═══════════════════════════════════════════
+// CONTACTS
+// ═══════════════════════════════════════════
+function renderContacts() {
+  const list  = document.getElementById('contactsList');
+  const empty = document.getElementById('contactsEmpty');
+  if (!contacts.length) { list.innerHTML = ''; empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+  list.innerHTML = contacts.map(c => `
+    <div class="contact-card">
+      <div class="contact-avatar">${c.name[0].toUpperCase()}</div>
+      <div class="contact-info">
+        <strong>${c.name}</strong>
+        <span>${c.phone}</span>
+        <span class="contact-rel">${c.rel}</span>
+      </div>
+      <button class="icon-btn danger" onclick="deleteContact(${c.id})"><i class="fas fa-trash-can"></i></button>
+    </div>`).join('');
+}
+
+function saveContacts() { localStorage.setItem('sg_contacts', JSON.stringify(contacts)); }
+function openAddContact() { document.getElementById('addContactModal').classList.remove('hidden'); }
+function closeAddContact() {
+  document.getElementById('addContactModal').classList.add('hidden');
+  document.getElementById('newContactName').value = '';
+  document.getElementById('newContactPhone').value = '';
+}
+function saveContact() {
+  const name  = document.getElementById('newContactName').value.trim();
+  const phone = document.getElementById('newContactPhone').value.trim();
+  if (!name || !phone) { showToast('Please fill all fields', 'error'); return; }
+  contacts.push({ id: Date.now(), name, phone, rel: document.getElementById('newContactRel').value });
+  saveContacts(); renderContacts(); closeAddContact();
+  showToast(`${name} added ✓`);
+}
+function deleteContact(id) {
+  contacts = contacts.filter(c => c.id !== id);
+  saveContacts(); renderContacts();
+  showToast('Contact removed');
+}
+
+// ═══════════════════════════════════════════
+// KEYWORD SAVE
+// ═══════════════════════════════════════════
+function saveKeyword() {
+  keyword = document.getElementById('keywordInput').value.trim() || keyword;
+  localStorage.setItem('sg_keyword', keyword);
+  document.getElementById('settingsKeywordInput').value = keyword;
+  document.getElementById('voiceStatusMsg').textContent = `Listening for "${keyword}"…`;
+  updateVoiceChip(voiceRunning);
+  showToast(`Keyword saved: "${keyword}"`);
+  if (voiceRunning) { stopVoiceRecognition(); startVoiceRecognition(); }
+}
+
+function saveKeywordFromSettings() {
+  keyword = document.getElementById('settingsKeywordInput').value.trim() || keyword;
+  localStorage.setItem('sg_keyword', keyword);
+  document.getElementById('keywordInput').value = keyword;
+  updateVoiceChip(voiceRunning);
+  showToast(`Keyword saved: "${keyword}"`);
+  if (voiceRunning) { stopVoiceRecognition(); startVoiceRecognition(); }
+}
+
+// ═══════════════════════════════════════════
+// LIVE LOCATION
+// ═══════════════════════════════════════════
+function startLocation() {
+  if (!navigator.geolocation) { showToast('Geolocation not supported', 'error'); return; }
+  if (!perms.loc) { showToast('Location permission required', 'error'); return; }
+  navigator.geolocation.getCurrentPosition(pos => {
+    document.getElementById('mapOverlay').classList.add('hidden');
+    document.getElementById('mapPin').classList.remove('hidden');
+    document.getElementById('locationBadge').innerHTML = '<i class="fas fa-circle-dot"></i> Live';
+    document.getElementById('locationBadge').classList.add('active');
+    document.getElementById('locationInfo').classList.remove('hidden');
+    document.getElementById('locCoords').textContent = `${pos.coords.latitude.toFixed(5)}, ${pos.coords.longitude.toFixed(5)}`;
+    document.getElementById('locTime').textContent = new Date().toLocaleTimeString();
+    showToast('Live location enabled ✓');
+    watchId = navigator.geolocation.watchPosition(p => {
+      document.getElementById('locCoords').textContent = `${p.coords.latitude.toFixed(5)}, ${p.coords.longitude.toFixed(5)}`;
+      document.getElementById('locTime').textContent = (nightMode ? '🌙 ' : '') + new Date().toLocaleTimeString();
+    });
+  }, () => showToast('Could not get location', 'error'));
+}
+
+// ═══════════════════════════════════════════
+// SETTINGS
+// ═══════════════════════════════════════════
+function openSettings() {
+  document.getElementById('settingsKeywordInput').value = keyword;
+  updatePermStatusList();
+  document.getElementById('settingsModal').classList.remove('hidden');
+}
+function closeSettings() {
+  document.getElementById('settingsModal').classList.add('hidden');
+}
+
+// ═══════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════
+let toastTimer;
+function showToast(msg, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `toast ${type}`;
+  t.classList.remove('hidden');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+}
+</script>
+</body>
+</html>

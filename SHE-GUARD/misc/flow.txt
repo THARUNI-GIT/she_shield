@@ -1,0 +1,143 @@
+1️⃣ Emergency Controller
+2️⃣ Location Detection
+3️⃣ Audio Recording
+4️⃣ Shake Detection
+5️⃣ SMS Alert
+6️⃣ Voice Command
+7️⃣ Map Display
+8️⃣ ElevenLabs Voice Alert
+
+
+
+═══════════════════════════════════════════════
+  SHE-GUARD — Complete System Flow
+═══════════════════════════════════════════════
+
+1. USER OPENS APP (index.html)
+   └── main.js boots
+       ├── isFirstTimeUser()? → YES → showSetupScreen()
+       │     User enters: name, phone, keyword, contacts, nightMode
+       │     saveUserData() → localStorage + POST /api/setup
+       └── NO → loadUserData() → bootApp()
+
+2. BOOT APP
+   ├── requestAllPermissions()
+   │     ├── Geolocation (critical)
+   │     ├── Microphone  (critical)
+   │     ├── Camera      (optional)
+   │     ├── DeviceMotion (optional, iOS needs tap)
+   │     └── Notifications (optional)
+   ├── activateNightMode() ← if user enabled it
+   └── Bind UI buttons
+
+3. ACTIVATE SAFETY MODE (user taps button)
+   └── startAllTriggers()
+         ├── voiceTrigger.js  → startListening() [Web Speech API]
+         │     Listens for: user's keyword OR fallback phrases
+         ├── motionTrigger.js → startMotionMonitor() [DeviceMotion]
+         │     Detects: shake (delta > 18 m/s²) OR freefall+impact
+         └── tapTrigger.js    → listens for 3 taps in 1.5s [touchstart]
+
+4. TRIGGER DETECTED
+   └── onEmergencyTriggered(source)
+         source = 'voice_keyword' | 'phone_shake' | 'phone_fall' |
+                  'sos_tap' | 'sos_button' | 'night_mode_*'
+         → stopAllTriggers()
+         → emergency.js: triggerEmergency(source, user)
+
+5. EMERGENCY MODE (parallel execution)
+   ├── [A] Get GPS location
+   │         navigator.geolocation.getCurrentPosition()
+   │         → store lat/lng
+   │         → build Google Maps link
+   │
+   ├── [B] Start audio recording
+   │         navigator.mediaDevices.getUserMedia({ audio: true })
+   │         → MediaRecorder.start()
+   │         → show waveform visualizer
+   │
+   ├── [C] Send SMS to all contacts
+   │         → POST /api/emergency/sms (backend Twilio)
+   │         → fallback: Fast2SMS direct from browser
+   │         Message:
+   │           🚨 EMERGENCY ALERT
+   │           [Name] may be in danger.
+   │           Location: https://maps.google.com/?q=lat,lng
+   │
+   ├── [D] Find nearest police station
+   │         → GET /api/police/nearest?lat=X&lng=Y
+   │         → Google Maps Places API (or Overpass fallback)
+   │         → POST /api/emergency/police (if phone found)
+   │
+   ├── [E] Play AI voice alert
+   │         → ElevenLabs API (if key set)
+   │         → fallback: window.speechSynthesis (browser TTS)
+   │
+   └── [F] Upload evidence (after 5s of recording)
+             → POST /api/upload/recording
+             → Firebase Storage → returns signed URL
+             → Store URL in Firestore EmergencyLog
+
+6. LIVE TRACKING
+   └── startLiveTracking() — watchPosition() every 5s
+       → update map marker
+       → POST location pings to backend (optional)
+
+7. USER DISMISSES ("I Am Safe")
+   └── dismissEmergency()
+         → stop recording
+         → stop tracking
+         → hide overlay
+         → reactivate triggers (if safety mode still on)
+
+═══════════════════════════════════════════════
+  BACKEND FLOW (POST /api/emergency)
+═══════════════════════════════════════════════
+
+Frontend → POST /api/emergency
+  { userId, userName, source, lat, lng, contacts }
+
+Backend:
+  ├── Build emergency message + maps link
+  ├── sendEmergencyToContacts() [Twilio SMS]
+  ├── findNearestPolice() [Google Maps / Overpass]
+  ├── alertPoliceStation() [Twilio SMS to police]
+  ├── EmergencyLog.create() [Firestore]
+  └── Return: { logId, mapsLink, sms:{sent,failed}, police:{found,nearest} }
+
+═══════════════════════════════════════════════
+  FILE → MODULE RESPONSIBILITY MAP
+═══════════════════════════════════════════════
+
+main.js          → boot, setup, safety mode toggle
+js/setup.js      → localStorage read/write
+js/permissions.js → request all browser permissions
+js/triggers.js   → start/stop all triggers as one unit
+js/voice.js      → raw Web Speech API wrapper
+js/voiceTrigger.js → keyword matching on transcript
+js/motion.js     → raw DeviceMotion event wrapper
+js/motionTrigger.js → shake/fall analysis + threshold
+js/tapTrigger.js → N-tap rapid detection
+js/location.js   → GPS, maps link, live tracking, Overpass
+js/recorder.js   → MediaRecorder + visualizer + upload
+js/sms.js        → SMS via backend + Fast2SMS fallback
+js/emergency.js  → orchestrates all emergency actions
+js/nightmode.js  → background monitoring + inactivity check
+js/utils.js      → log, setStatusBadge, playBeep, etc.
+
+backend/server.js                          → Express app
+backend/routes/emergency.js               → POST /api/emergency
+backend/routes/setup.js                   → POST /api/setup
+backend/routes/upload.js                  → POST /api/upload/recording
+backend/routes/police.js                  → GET /api/police/nearest
+backend/routes/auth.js                    → JWT middleware
+backend/controllers/emergencyController.js → SMS + police + log
+backend/controllers/setupController.js    → user save/load
+backend/controllers/uploadController.js   → Firebase Storage
+backend/services/smsService.js            → Twilio + Fast2SMS
+backend/services/policeService.js         → Google Maps + Overpass
+backend/services/storageService.js        → Firebase Storage
+backend/models/User.js                    → Firestore users collection
+backend/models/EmergencyLog.js            → Firestore emergency_logs
+backend/config/firebase.js                → Firebase Admin init
+backend/config/twilio.js                  → Twilio client init

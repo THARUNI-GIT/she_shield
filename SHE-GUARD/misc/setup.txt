@@ -1,0 +1,93 @@
+on phone:
+
+in terminal:
+python -m http.server 8000
+
+in cmd:
+ipconfig
+
+in phone:
+http://ipaddress:portnumber
+
+
+
+═══════════════════════════════════════════
+  SHE-GUARD — Complete Setup Guide
+═══════════════════════════════════════════
+
+── FRONTEND (no install needed) ──────────────
+
+Just open index.html in a browser.
+For mobile + HTTPS (required for mic/motion):
+
+  python3 -m http.server 8080
+  npx ngrok http 8080     ← gives you https:// URL
+  Open the ngrok URL on your phone
+
+── BACKEND SETUP ────────────────────────────
+
+Step 1: Install dependencies
+  cd backend
+  npm install
+
+Step 2: Configure environment
+  cp .env.example .env
+  # Edit .env with your API keys
+
+Step 3: Start backend
+  npm run dev        ← development (auto-restart)
+  npm start          ← production
+
+── API KEYS NEEDED ──────────────────────────
+
+1. TWILIO (SMS)
+   • Sign up: https://www.twilio.com
+   • Get: Account SID, Auth Token, Phone Number
+   • Free trial: $15 credit, works for demos
+
+2. FAST2SMS (India SMS fallback)
+   • Sign up: https://www.fast2sms.com
+   • Get: API key from Dev API section
+   • Free: 38 SMS on signup
+
+3. FIREBASE
+   • Create project: https://console.firebase.google.com
+   • Enable Firestore + Storage
+   • Go to Project Settings → Service Accounts → Generate Key
+   • Download serviceAccountKey.json
+   • Set GOOGLE_APPLICATION_CREDENTIALS path in .env
+
+4. GOOGLE MAPS (for police station lookup)
+   • Go to: https://console.cloud.google.com
+   • Enable: Places API + Maps JavaScript API
+   • Create API key → restrict to your domain
+   • Set GOOGLE_MAPS_API_KEY in .env
+
+5. ELEVENLABS (AI voice — optional)
+   • Sign up: https://elevenlabs.io
+   • Get API key from Profile Settings
+   • Copy a Voice ID from Voice Library
+   • Enter in app Settings panel
+   • If not set: browser TTS is used automatically
+
+── DEMO WITHOUT ANY API KEYS ─────────────────
+
+The app is fully functional for demo:
+  ✓ GPS location → map works (Leaflet + OSM, no key needed)
+  ✓ Shake detection → works
+  ✓ Voice detection → works (Chrome/Android)
+  ✓ Audio recording → works
+  ✓ Voice alert → browser TTS fallback works
+  ✗ SMS → needs Fast2SMS or Twilio key
+  ✗ Police lookup → needs Google Maps key
+     (Overpass OSM fallback works without key)
+
+── HACKATHON DEMO TIPS ───────────────────────
+
+• Use Chrome on Android for best voice detection
+• iOS: tap a button first before motion works (OS security)
+• Show shake trigger by shaking phone firmly 3× fast
+• Voice trigger: say "help me" clearly near mic
+• Triple-tap SOS button for manual trigger
+• SMS demo: Fast2SMS free tier is enough (38 free)
+• Evidence download: tap Download in recording panel

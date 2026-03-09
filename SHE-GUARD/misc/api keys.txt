@@ -1,0 +1,233 @@
+api keys:
+
+
+webspeech api:
+eleven labs:
+sk_2ea6056322369bb0ec387aa4c1955b813cc9faf1ae170836
+
+code:
+import { ElevenLabsClient, play } from '@elevenlabs/elevenlabs-js';
+
+const elevenlabs = new ElevenLabsClient({
+    apiKey: "YOUR_API_KEY", // Defaults to process.env.ELEVENLABS_API_KEY
+});
+
+const audio = await elevenlabs.textToSpeech.convert(
+  'JBFqnCBsd6RMkjVDRZzb', // voice_id
+  {
+    text: 'The first move is what sets everything in motion.',
+    modelId: 'eleven_multilingual_v2',
+    outputFormat: 'mp3_44100_128', // output_format
+  }
+);
+
+await play(audio);
+
+
+devicemotion api:
+in js code:
+
+window.addEventListener("devicemotion", function(event) {
+    let acceleration = event.accelerationIncludingGravity;
+
+    if (!acceleration) return;
+
+    let x = acceleration.x;
+    let y = acceleration.y;
+    let z = acceleration.z;
+
+    if (Math.abs(x) > 15 || Math.abs(y) > 15 || Math.abs(z) > 15) {
+        alert("Phone Shake Detected!");
+    }
+});
+
+
+Step 2️⃣ Important Permission (Mobile Browsers)
+Some phones require motion permission.
+
+Add this button to request permission:
+
+function enableMotion() {
+    if (typeof DeviceMotionEvent.requestPermission === 'function') {
+        DeviceMotionEvent.requestPermission()
+        .then(response => {
+            if (response === 'granted') {
+                console.log("Motion access granted");
+            }
+        })
+        .catch(console.error);
+    }
+}
+Add a button:
+
+<button onclick="enableMotion()">Enable Motion Sensor</button>
+
+Step 4️⃣ How It Will Work in Your Project
+In your SHE‑GUARD system, replace the alert with:
+
+activateEmergency();
+So the flow becomes:
+
+Shake phone
+↓
+DeviceMotion API detects movement
+↓
+activateEmergency()
+↓
+Location + Recording + Alert
+
+
+geolocation api:
+navigator.geolocation.getCurrentPosition(function(position) {
+    
+    let latitude = position.coords.latitude;
+    let longitude = position.coords.longitude;
+
+    console.log("Latitude:", latitude);
+    console.log("Longitude:", longitude);
+
+});
+
+navigator.geolocation.getCurrentPosition(function(position) {
+
+    let lat = position.coords.latitude;
+    let lon = position.coords.longitude;
+
+    let mapLink = "https://maps.google.com/?q=" + lat + "," + lon;
+
+    alert("Location: " + mapLink);
+
+});
+
+3️⃣ Button Example (For Your App)
+HTML:
+
+<button onclick="getLocation()">Get Location</button>
+JavaScript:
+
+function getLocation() {
+    navigator.geolocation.getCurrentPosition(function(position) {
+
+        let lat = position.coords.latitude;
+        let lon = position.coords.longitude;
+
+        console.log(lat, lon);
+
+    });
+}
+4️⃣ How It Fits in Your SHE‑GUARD System
+Flow:
+
+SOS Trigger
+↓
+activateEmergency()
+↓
+Geolocation API gets location
+↓
+Location sent to contacts
+↓
+Map displayed
+
+navigator.geolocation
+
+mediarecoder api:
+async function startRecording() {
+
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+  const recorder = new MediaRecorder(stream);
+
+  recorder.start();
+
+  alert("Recording Started");
+
+}
+
+<button onclick="startRecording()">Start Recording</button>
+
+let chunks = [];
+
+async function startRecording() {
+
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+  const recorder = new MediaRecorder(stream);
+
+  recorder.ondataavailable = e => {
+    chunks.push(e.data);
+  };
+
+  recorder.onstop = e => {
+    const blob = new Blob(chunks, { type: "audio/webm" });
+    const audioURL = URL.createObjectURL(blob);
+    console.log(audioURL);
+  };
+
+  recorder.start();
+}
+
+<button onclick="recorder.stop()">Stop Recording</button>
+
+Emergency Trigger
+↓
+activateEmergency()
+↓
+MediaRecorder starts recording
+↓
+Evidence stored
+
+function activateEmergency() {
+
+  startRecording();
+
+}
+
+navigator.mediaDevices.getUserMedia()
+MediaRecorder()
+
+
+sms api:
+WiOhuyHc6ZJ9AFw5ns3lqkzLvXT0rdQxD1ENCjIftYmGpUV4274g2cvXOQpDmFBi7L9I5sjM0ytzVJ8x
+
+fetch("https://www.fast2sms.com/dev/bulkV2", {
+  method: "POST",
+  headers: {
+    "authorization": "YOUR_API_KEY",
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+    route: "q",
+    message: "Emergency! I need help.",
+    language: "english",
+    numbers: "9876543210"
+  })
+})
+.then(response => response.json())
+.then(data => console.log(data));
+
+let message =
+"Emergency! I need help. My location: https://maps.google.com/?q=" + lat + "," + lon;
+
+Step 7️⃣ When to Trigger SMS
+In your project:
+
+SOS button pressed
+OR
+Phone shake detected
+OR
+Voice trigger detected
+Then run the Fast2SMS API function.
+
+✅ Final Flow of Your App
+
+Emergency Trigger
+↓
+Get Location
+↓
+Generate Google Maps Link
+↓
+Send SMS via Fast2SMS
+
+OpenStreetMap:
+
+free and using leaflet.js
